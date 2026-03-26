@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>File Server</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+            rel="stylesheet"
+        />
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+    <body>
+        <div
+            class="w-full min-h-screen h-full bg-linear-to-b from-[#FCF9EA] to-[#FBEFEF] font-['Poppins']"
+        >
+            <div class="max-w-4xl w-full mx-auto">
+                <div class="flex flex-col items-center justify-center text-center py-10">
+                    <h2 class="text-[#3E0703] font-bold text-xl">File Server</h2>
+                    <p class="mt-2">Welcome, You can upload and download files here.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mt-6">
+                    <h2 class="text-sm font-medium">Upload a File</h2>
+                    <form
+                        method="POST"
+                        action="/upload"
+                        enctype="multipart/form-data"
+                        class="flex flex-col item-start mt-4"
+                    >
+                        <input
+                            type="file"
+                            name="file"
+                            required
+                            class="border border-gray-300 rounded-md py-2 px-4 w-full mb-4"
+                        />
+                        <div class="flex items-center gap-3">
+                            <input
+                                type="password"
+                                name="password"
+                                placeholder="Password"
+                                required
+                                class="border border-gray-300 rounded-md py-1 px-4"
+                                id="pass"
+                            />
+                            <button
+                                type="submit"
+                                class="bg-blue-500 text-white py-1 px-4 rounded-md hover:cursor-pointer hover:bg-blue-600 w-fit"
+                            >
+                                Upload
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mt-6">
+                    <h2 class="text-sm font-medium">Available Files</h2>
+                    <ul id="files" class="mt-4"></ul>
+                </div>
+            </div>
+        </div>
+    </body>
+
+    <script>
+        const filesCont = document.getElementById("files");
+
+        fetch("/files", {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+            },
+        })
+            .then((res) => res.json())
+            .then((files) => {
+                files.forEach((file) => {
+                    const li = document.createElement("li");
+                    li.textContent = file;
+                    li.classList.add(
+                        "border",
+                        "border-gray-300",
+                        "rounded-md",
+                        "py-2",
+                        "px-4",
+                        "mb-2",
+                        "hover:bg-gray-100",
+                        "hover:cursor-pointer",
+                        "text-sm",
+                    );
+                    filesCont.appendChild(li);
+                });
+            })
+            .catch((err) => {
+                console.error("Error fetching files:", err);
+            });
+    </script>
+</html>
