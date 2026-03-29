@@ -1,12 +1,12 @@
-const fs = require("fs");
+const fs = require("node:fs");
+const path = require("node:path");
 const busboy = require("busboy");
-const path = require("path");
 
-export const uploadFileController = (req, res) => {
+const uploadFileController = (req, res) => {
     const bb = busboy({ headers: req.headers });
 
     bb.on("file", (name, file, info) => {
-        const destDirPath = path.join(__dirname, "files");
+        const destDirPath = path.join(__dirname, "../files");
 
         const filePath = path.join(destDirPath, `${Date.now()}-${info.filename}`);
 
@@ -18,9 +18,11 @@ export const uploadFileController = (req, res) => {
     });
 
     bb.on("close", () => {
-        res.writeHead(303, { Connection: "close", Location: "/" });
+        res.writeHead(303, { Connection: "close" });
         res.end("Uploaded successfully !");
     });
 
     req.pipe(bb);
 };
+
+module.exports = { uploadFileController };

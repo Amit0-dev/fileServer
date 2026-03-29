@@ -1,6 +1,9 @@
 const dotenv = require("dotenv");
 dotenv.config();
 const http = require("http");
+const { uploadFileController } = require("./controllers/upload-file.js");
+const { getAllFilesController } = require("./controllers/get-all-files.js");
+const { downloadFileController } = require("./controllers/download-file.js");
 
 http.createServer((req, res) => {
     console.log(`Received request: ${req.method} ${req.url}`);
@@ -21,6 +24,11 @@ http.createServer((req, res) => {
         uploadFileController(req, res);
     } else if (req.url === "/files" && req.method === "GET") {
         getAllFilesController(req, res);
+    } else if (req.url.startsWith("/download/") && req.method === "GET") {
+        downloadFileController(req, res);
+    } else {
+        res.writeHead(404, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: "Not Found" }));
     }
 
     // server listening log
