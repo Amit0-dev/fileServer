@@ -24,34 +24,22 @@
 
                 <div class="bg-white p-6 rounded-lg shadow-md mt-6">
                     <h2 class="text-sm font-medium">Upload a File</h2>
-                    <form
-                        method="POST"
-                        action="http://localhost:8080/upload"
-                        enctype="multipart/form-data"
-                        class="flex flex-col item-start mt-4"
-                    >
+                    <form id="upload-form" class="flex flex-col item-start mt-4">
                         <input
                             type="file"
                             name="file"
-                            required
+                            id="file-input"
                             class="border border-gray-300 rounded-md py-2 px-4 w-full mb-4"
                         />
-                        <div class="flex items-center gap-3">
-                            <!-- <input
-                                type="password"
-                                name="password"
-                                placeholder="Password"
-                                required
-                                class="border border-gray-300 rounded-md py-1 px-4"
-                                id="pass"
-                            /> -->
-                            <button
-                                type="submit"
-                                class="bg-blue-500 text-white py-1 px-4 rounded-md hover:cursor-pointer hover:bg-blue-600 w-fit"
-                            >
-                                Upload
-                            </button>
-                        </div>
+
+                        <div id="prog-upload"></div>
+
+                        <button
+                            type="submit"
+                            class="bg-blue-500 text-white py-1 px-4 rounded-md hover:cursor-pointer hover:bg-blue-600 w-fit"
+                        >
+                            Upload
+                        </button>
                     </form>
                 </div>
 
