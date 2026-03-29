@@ -26,7 +26,7 @@
                     <h2 class="text-sm font-medium">Upload a File</h2>
                     <form
                         method="POST"
-                        action="/upload"
+                        action="http://localhost:8080/upload"
                         enctype="multipart/form-data"
                         class="flex flex-col item-start mt-4"
                     >
@@ -37,14 +37,14 @@
                             class="border border-gray-300 rounded-md py-2 px-4 w-full mb-4"
                         />
                         <div class="flex items-center gap-3">
-                            <input
+                            <!-- <input
                                 type="password"
                                 name="password"
                                 placeholder="Password"
                                 required
                                 class="border border-gray-300 rounded-md py-1 px-4"
                                 id="pass"
-                            />
+                            /> -->
                             <button
                                 type="submit"
                                 class="bg-blue-500 text-white py-1 px-4 rounded-md hover:cursor-pointer hover:bg-blue-600 w-fit"
@@ -63,36 +63,5 @@
         </div>
     </body>
 
-    <script>
-        const filesCont = document.getElementById("files");
-
-        fetch("/files", {
-            method: "GET",
-            headers: {
-                "Content-Type": "application/json",
-            },
-        })
-            .then((res) => res.json())
-            .then((files) => {
-                files.forEach((file) => {
-                    const li = document.createElement("li");
-                    li.textContent = file;
-                    li.classList.add(
-                        "border",
-                        "border-gray-300",
-                        "rounded-md",
-                        "py-2",
-                        "px-4",
-                        "mb-2",
-                        "hover:bg-gray-100",
-                        "hover:cursor-pointer",
-                        "text-sm",
-                    );
-                    filesCont.appendChild(li);
-                });
-            })
-            .catch((err) => {
-                console.error("Error fetching files:", err);
-            });
-    </script>
+    <script src="./script.js"></script>
 </html>
