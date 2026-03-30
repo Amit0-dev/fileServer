@@ -10,26 +10,30 @@ document.addEventListener("DOMContentLoaded", () => {
     })
         .then((res) => res.json())
         .then((files) => {
-            files.forEach((file) => {
-                const li = document.createElement("li");
-                li.textContent = file;
+            files.forEach((o) => {
+                const fileArr = o.objectList;
 
-                li.addEventListener("click", () => {
-                    li.appendChild(addProgressBar());
-                    downloadFile(file);
+                fileArr.forEach((file) => {
+                    const li = document.createElement("li");
+                    li.textContent = file;
+
+                    li.addEventListener("click", () => {
+                        li.appendChild(addProgressBar());
+                        downloadFile(file);
+                    });
+                    li.classList.add(
+                        "border",
+                        "border-gray-300",
+                        "rounded-md",
+                        "py-2",
+                        "px-4",
+                        "mb-2",
+                        "hover:bg-gray-100",
+                        "hover:cursor-pointer",
+                        "text-sm",
+                    );
+                    filesCont.appendChild(li);
                 });
-                li.classList.add(
-                    "border",
-                    "border-gray-300",
-                    "rounded-md",
-                    "py-2",
-                    "px-4",
-                    "mb-2",
-                    "hover:bg-gray-100",
-                    "hover:cursor-pointer",
-                    "text-sm",
-                );
-                filesCont.appendChild(li);
             });
         })
         .catch((err) => {
@@ -43,32 +47,38 @@ async function downloadFile(filename) {
         method: "GET",
     });
 
-    const size = Number(res.headers.get("Content-Length")) || 0;
-    const reader = res.body.getReader();
-
-    let received = 0;
-    let chunks = [];
-    let progress = 0;
-
-    while (true) {
-        const { done, value } = await reader.read();
-
-        if (done) {
-            break;
-        }
-
-        chunks.push(value);
-        received += value.length;
-
-        if (size) {
-            progress = Math.round((received / size) * 100);
-            document.getElementById("progress-bar").style.width = `${progress}%`;
-        }
-
-        if (progress >= 100) {
-            document.getElementById("progress-bar").style.width = `100%`;
-        }
+    const data = await res.json();
+    if (data.error) {
+        console.error("Error downloading file:", data.error);
+        return;
     }
+
+    // const size = Number(res.headers.get("Content-Length")) || 0;
+    // const reader = res.body.getReader();
+
+    // let received = 0;
+    // let chunks = [];
+    // let progress = 0;
+
+    // while (true) {
+    //     const { done, value } = await reader.read();
+
+    //     if (done) {
+    //         break;
+    //     }
+
+    //     chunks.push(value);
+    //     received += value.length;
+
+    //     if (size) {
+    //         progress = Math.round((received / size) * 100);
+    //         document.getElementById("progress-bar").style.width = `${progress}%`;
+    //     }
+
+    //     if (progress >= 100) {
+    //         document.getElementById("progress-bar").style.width = `100%`;
+    //     }
+    // }
 
     setTimeout(() => {
         try {
@@ -78,14 +88,15 @@ async function downloadFile(filename) {
         }
     }, 500);
 
-    const blob = new Blob(chunks);
-    const url = URL.createObjectURL(blob);
+    // const blob = new Blob(chunks);
+    // const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url;
+    a.href = data.url;
+    console.log(a)
     a.download = filename;
     a.click();
 
-    URL.revokeObjectURL(url);
+    // URL.revokeObjectURL(url);
 }
 
 function addProgressBar() {

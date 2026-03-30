@@ -1,9 +1,10 @@
 const dotenv = require("dotenv");
 dotenv.config();
 const http = require("http");
-const { uploadFileController } = require("./controllers/upload-file.js");
-const { getAllFilesController } = require("./controllers/get-all-files.js");
-const { downloadFileController } = require("./controllers/download-file.js");
+const { uploadFileController } = require("./controllers/file/upload-file.js");
+const { getAllFilesController } = require("./controllers/file/get-all-files.js");
+const { downloadFileController } = require("./controllers/file/download-file.js");
+const { signup, login, logout, me } = require("./controllers/auth/auth.js");
 
 http.createServer((req, res) => {
     console.log(`Received request: ${req.method} ${req.url}`);
@@ -26,6 +27,14 @@ http.createServer((req, res) => {
         getAllFilesController(req, res);
     } else if (req.url.startsWith("/download/") && req.method === "GET") {
         downloadFileController(req, res);
+    } else if (req.url === "/auth/signup" && req.method === "POST") {
+        signup(req, res);
+    } else if (req.url === "/auth/login" && req.method === "POST") {
+        login(req, res);
+    } else if (req.url === "/auth/logout" && req.method === "POST") {
+        logout(req, res);
+    } else if (req.url === "/auth/me" && req.method === "GET") {
+        me(req, res);
     } else {
         res.writeHead(404, { "Content-Type": "application/json" });
         res.end(JSON.stringify({ error: "Not Found" }));
